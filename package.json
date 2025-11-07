@@ -1,0 +1,109 @@
+{
+  "name": "hostscan",
+  "displayName": "HostScan - Mobile QR Testing",
+  "description": "Instantly generate QR codes for testing localhost on mobile devices",
+  "version": "0.1.0",
+  "publisher": "hostscan-dev",
+  "icon": "media/icon.png",
+  "author": "mambaCodes",
+  "license": "MIT",
+  "homepage": "https://github.com/Intina47/HostScan#readme",
+  "bugs": {
+    "url": "https://github.com/Intina47/HostScan/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Intina47/HostScan.git"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Testing",
+    "Other"
+  ],
+  "keywords": [
+    "mobile",
+    "testing",
+    "qr code",
+    "localhost",
+    "responsive",
+    "development",
+    "web",
+    "devtools",
+    "mobile testing",
+    "qr generator",
+    "localhost testing",
+    "mobile development"
+  ],
+  "galleryBanner": {
+    "color": "#1e1e1e",
+    "theme": "dark"
+  },
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "hostscan.generateQR",
+        "title": "HostScan: Generate Mobile QR Code",
+        "icon": "$(device-mobile)"
+      }
+    ],
+    "configuration": {
+      "title": "HostScan",
+      "properties": {
+        "hostscan.defaultPort": {
+          "type": "number",
+          "default": 3000,
+          "description": "Default port number for local server"
+        },
+        "hostscan.customPath": {
+          "type": "string",
+          "default": "/",
+          "description": "Custom path to append to the URL (e.g., /index.html)"
+        },
+        "hostscan.protocol": {
+          "type": "string",
+          "default": "http",
+          "enum": [
+            "http",
+            "https"
+          ],
+          "description": "Protocol to use for the URL"
+        },
+        "hostscan.autoDetectPort": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically detect the port from running servers"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "test": "node ./out/test/runTest.js",
+    "lint": "eslint src --ext ts",
+    "lint:fix": "eslint src --ext ts --fix",
+    "clean": "rimraf out",
+    "package": "vsce package",
+    "publish": "vsce publish"
+  },
+  "devDependencies": {
+    "@types/node": "^18.x",
+    "@types/qrcode": "^1.5.6",
+    "@types/vscode": "^1.80.0",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "eslint": "^8.40.0",
+    "rimraf": "^5.0.0",
+    "typescript": "^5.1.0",
+    "vsce": "^2.15.0"
+  },
+  "dependencies": {
+    "qrcode": "^1.5.3"
+  }
+}
