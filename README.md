@@ -6,6 +6,16 @@ Stop manually typing `http://192.168.1.68:3000` into your phone. Just click, sca
 
 ---
 
+## 🎬 See It in Action
+
+https://github.com/Intina47/hostscan/raw/main/media/hostScan.mp4
+
+> **One click. One scan. Your localhost loads on mobile.** No typing IP addresses, no external services.
+
+*Can't see the video? [Download it here](https://github.com/Intina47/hostscan/raw/main/media/hostScan.mp4)*
+
+---
+
 ## 🚀 Quick Start (60 seconds)
 
 ### Step 1: Install HostScan
